@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>✦ ARKANA AI ✦</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #111827,
+        #1e1b4b
+    );
+    color:white;
+    font-family:Segoe UI, Arial, sans-serif;
+}
+
+h1{
+    text-align:center;
+    padding:15px;
+    color:#38bdf8;
+    text-shadow:0 0 15px #38bdf8;
+}
+
+#chat{
+    height:75vh;
+    margin:15px;
+    padding:15px;
+    overflow-y:auto;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(56,189,248,0.4);
+    box-shadow:0 0 20px rgba(56,189,248,0.3);
+}
+
+.usuario{
+    margin:10px 0;
+    padding:12px;
+    border-radius:15px;
+    background:#2563eb;
+}
+
+.arkana{
+    margin:10px 0;
+    padding:12px;
+    border-radius:15px;
+    background:#7c3aed;
+}
+
+input{
+    width:85%;
+    padding:15px;
+    margin-left:15px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+button{
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:#06b6d4;
+    color:white;
+    cursor:pointer;
+    margin-left:5px;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>✦ ARKANA ✦</h1>
+<div id="chat"></div>
+
+<input type="text" id="mensaje" placeholder="Escribe un mensaje" onkeydown="presionarEnter(event)">
+<button onclick="enviar()">Enviar</button>
+
+<script>
+
+async function enviar(){
+function presionarEnter(event){
+
+    if(event.key === "Enter"){
+        enviar();
+    }
+
+}
+    let mensaje = document.getElementById("mensaje").value;
+
+    let chat = document.getElementById("chat");
+
+    chat.innerHTML += "<p><b>Tú:</b> " + mensaje + "</p>";
+
+    const respuesta = await fetch(
+        "http://localhost:3000/chat",
+        {
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                mensaje:mensaje
+            })
+        }
+    );
+
+    const datos = await respuesta.json();
+
+    chat.innerHTML +=
+        "<p><b>Arkana:</b> " + datos.respuesta + "</p>";
+
+    document.getElementById("mensaje").value="";
+}
+
+</script>
+
+</body>
+</html>
